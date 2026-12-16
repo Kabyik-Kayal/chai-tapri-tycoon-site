@@ -86,7 +86,7 @@ a { color: inherit; }
 }
 @media (max-aspect-ratio: 1/1) and (min-width: 37.5rem) { .hero-text p { max-width: none; } }
 @media (max-width: 30rem) { .wide { display: none; } .narrow { display: inline; } }
-@media (max-height: 32rem) { .music .wide { display: none; } }
+@media (max-height: 32rem) { .wide { display: none; } .narrow { display: inline; } }
 /* Tall phones have the room: the line goes back under the title. */
 @media (max-aspect-ratio: 1/2) {
   .art { bottom: 0; }
