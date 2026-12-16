@@ -37,7 +37,9 @@ a { color: inherit; }
 
 /* The bar slides in once the hero, with its own title and button, is gone. */
 .bar { position: fixed; z-index: 50; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: calc(0.5rem + env(safe-area-inset-top)) var(--edge) 0.6rem; background: var(--brew); transition: transform 0.35s ease, visibility 0.35s; }
-.bar-title { font: 800 1.35rem/1 var(--display); color: var(--malai); text-decoration: none; padding-top: 0.15em; }
+.bar-title { display: flex; align-items: center; gap: 0.6rem; font: 800 1.35rem/1 var(--display); color: var(--malai); text-decoration: none; }
+.bar-title img { width: 2.5rem; height: 2.5rem; border-radius: 0.65rem; }
+@media (max-width: 22rem) { .bar-title { font-size: 1.1rem; } }
 .js .bar.away { transform: translateY(-110%); visibility: hidden; }
 
 /* Hero: scrolling dives into the cup of chai, whose colour becomes the page. */
