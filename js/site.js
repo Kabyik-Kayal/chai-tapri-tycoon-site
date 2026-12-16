@@ -90,8 +90,57 @@ function follow() {
   }
 }
 
+// Music: off until asked for, since browsers block it before a click. Each part of the page names
+// its tune in data-music, and scrolling fades from one to the next. Fades use a gain node because
+// iPhones ignore an audio element's own volume.
+const LEVEL = 0.9, FADE = 1.4;
+const buttons = [...document.querySelectorAll('.music')];
+const parts = [...document.querySelectorAll('[data-music]')];
+const tunes = new Map();
+let sound = null, wanted = false, held = false, now = null;
+function tuneFor(name) {
+  if (!tunes.has(name)) {
+    const audio = new Audio(`media/music/${name}.mp3`);
+    audio.loop = true;
+    const gain = sound.createGain();
+    gain.gain.value = 0;
+    sound.createMediaElementSource(audio).connect(gain).connect(sound.destination);
+    tunes.set(name, { audio, gain: gain.gain, stop: 0 });
+  }
+  return tunes.get(name);
+}
+function fade(name, level) {
+  const t = tuneFor(name), at = sound.currentTime;
+  clearTimeout(t.stop);
+  t.gain.cancelScheduledValues(at);
+  t.gain.setValueAtTime(t.gain.value, at);
+  t.gain.linearRampToValueAtTime(level, at + FADE);
+  if (level) t.audio.play().catch(() => {});
+  else t.stop = setTimeout(() => t.audio.pause(), FADE * 1000 + 50);
+}
+function tune() {
+  if (!sound) return;
+  let name = null;
+  if (wanted && !held && !document.hidden)
+    for (const p of parts) if (p.getBoundingClientRect().top < innerHeight * 0.5) name = p.dataset.music;
+  if (name === now) return;
+  if (now) fade(now, 0);
+  if (name) { sound.resume(); fade(name, LEVEL); }
+  now = name;
+}
+for (const b of buttons) {
+  b.hidden = false;
+  b.addEventListener('click', () => {
+    wanted = !wanted;
+    sound ??= new AudioContext();
+    for (const each of buttons) each.setAttribute('aria-pressed', wanted);
+    tune();
+  });
+}
+document.addEventListener('visibilitychange', tune);
+
 let queued = false;
-const draw = () => { queued = false; dive(); follow(); };
+const draw = () => { queued = false; dive(); follow(); tune(); };
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', () => { measure(); queue(); });
@@ -108,3 +157,6 @@ $('play-trailer').addEventListener('click', () => {
   film.focus();
   film.play().catch(() => {});
 });
+// The trailer brings its own music.
+film.addEventListener('play', () => { held = true; tune(); });
+for (const e of ['pause', 'ended']) film.addEventListener(e, () => { held = false; tune(); });

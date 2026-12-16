@@ -28,12 +28,15 @@
 <body>
   <a class="skip" href="#story">Skip to the story</a>
   <header class="bar" id="bar">
-    <a href="#top" class="bar-title"><img src="media/icon.webp" alt="" width="180" height="180">Chai Tapri Tycoon</a>
-    <a class="button small" href="play/">Play now</a>
+    <a href="#top" class="bar-title"><img src="media/icon.webp" alt="" width="180" height="180"><span>Chai Tapri Tycoon</span></a>
+    <div class="bar-actions">
+      <button type="button" class="button small quiet music" aria-pressed="false" aria-label="Music" title="Music" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="box" d="M3 9.2v5.6h3.7L12 19.4V4.6L6.7 9.2z"/><path class="on" d="M15.3 8.6a4.8 4.8 0 0 1 0 6.8M18 5.8a8.8 8.8 0 0 1 0 12.4"/><path class="off" d="m15.6 9.4 5.2 5.2m0-5.2-5.2 5.2"/></svg></button>
+      <a class="button small" href="play/">Play now</a>
+    </div>
   </header>
 
   <main id="top">
-    <section class="hero" id="hero" aria-label="Chai Tapri Tycoon">
+    <section class="hero" id="hero" data-music="tapri" aria-label="Chai Tapri Tycoon">
       <div class="hero-pin">
         <picture class="art" id="art">
           <source srcset="media/hero-tall.webp" media="(max-aspect-ratio: 1/1)" width="1000" height="1400">
@@ -45,13 +48,14 @@
           <p>Run a roadside chai stall, from a railway platform to a snowy hill town.</p>
           <div class="actions">
             <a class="button" href="play/">Play now</a>
-            <a class="button quiet" href="#trailer">Watch trailer</a>
+            <a class="button quiet" href="#trailer"><span class="wide">Watch trailer</span><span class="narrow">Trailer</span></a>
+            <button type="button" class="button quiet music" aria-pressed="false" aria-label="Music" title="Music" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="box" d="M3 9.2v5.6h3.7L12 19.4V4.6L6.7 9.2z"/><path class="on" d="M15.3 8.6a4.8 4.8 0 0 1 0 6.8M18 5.8a8.8 8.8 0 0 1 0 12.4"/><path class="off" d="m15.6 9.4 5.2 5.2m0-5.2-5.2 5.2"/></svg><span class="wide">Music</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="story" id="story">
+    <section class="story" id="story" data-music="tapri">
       <h2>It starts with one pot of chai.</h2>
       <p>Brew it, carry it, sell it. Spend the coins on a bigger pot, a samosa fryer and someone to help. When the stall runs itself, pack up and find a better corner.</p>
       <div class="trailer" id="trailer">
@@ -63,7 +67,7 @@
     <section class="journey" id="journey" aria-labelledby="journey-title">
       <h2 class="sr" id="journey-title">The four stalls</h2>
       <nav class="route" id="route" aria-label="Stalls"><a href="#platform" data-stop="platform"><span>Platform</span></a><a href="#college" data-stop="college"><span>College</span></a><a href="#beach" data-stop="beach"><span>Beach</span></a><a href="#hill" data-stop="hill"><span>Hills</span></a></nav>
-      <article class="stop" id="platform" aria-labelledby="platform-name">
+      <article class="stop" id="platform" data-music="tapri" aria-labelledby="platform-name">
         <div class="scene">
           <video muted loop playsinline preload="none" poster="media/poster/platform-cine.webp" data-name="platform-cine" data-tall aria-label="The stall on the railway platform as a train pulls in and passengers crowd the counter."></video>
           <div class="caption">
@@ -72,7 +76,7 @@
           </div>
         </div>
       </article>
-      <article class="stop" id="college" aria-labelledby="college-name">
+      <article class="stop" id="college" data-music="college" aria-labelledby="college-name">
         <div class="scene">
           <video muted loop playsinline preload="none" poster="media/poster/college-cine.webp" data-name="college-cine" data-tall aria-label="The stall outside a college gate in heavy rain, with students under umbrellas."></video>
           <div class="caption">
@@ -81,7 +85,7 @@
           </div>
         </div>
       </article>
-      <article class="stop" id="beach" aria-labelledby="beach-name">
+      <article class="stop" id="beach" data-music="beach" aria-labelledby="beach-name">
         <div class="scene">
           <video muted loop playsinline preload="none" poster="media/poster/beach-cine.webp" data-name="beach-cine" data-tall aria-label="The stall on a beach at sunset, with the ferry at the jetty and people on the sand."></video>
           <div class="caption">
@@ -90,7 +94,7 @@
           </div>
         </div>
       </article>
-      <article class="stop" id="hill" aria-labelledby="hill-name">
+      <article class="stop" id="hill" data-music="hill" aria-labelledby="hill-name">
         <div class="scene">
           <video muted loop playsinline preload="none" poster="media/poster/hill-cine.webp" data-name="hill-cine" data-tall aria-label="The stall in a hill town in falling snow, with customers in woollen hats at the counter."></video>
           <div class="caption">
@@ -101,7 +105,7 @@
       </article>
     </section>
 
-    <section class="bulldozer" aria-labelledby="bulldozer-title">
+    <section class="bulldozer" data-music="hill" aria-labelledby="bulldozer-title">
       <video muted loop playsinline preload="none" poster="media/poster/bulldozer.webp" data-name="bulldozer" aria-label="A digger drives up to the stall and knocks it down while the chaiwala watches."></video>
       <div class="caption">
         <h2 id="bulldozer-title">Then the bulldozer comes.</h2>
@@ -109,7 +113,7 @@
       </div>
     </section>
 
-    <section class="menu" aria-labelledby="menu-title">
+    <section class="menu" data-music="tapri" aria-labelledby="menu-title">
       <div class="board">
         <h2 id="menu-title"><span lang="hi">आज का मेन्यू</span> Today’s menu</h2>
         <div class="rates">
@@ -197,7 +201,7 @@
       </div>
     </section>
 
-    <section class="how" aria-labelledby="how-title">
+    <section class="how" data-music="tapri" aria-labelledby="how-title">
       <div class="phone"><video muted loop playsinline preload="none" poster="media/poster/play-phone.webp" data-name="play-phone" width="600" height="1298" aria-label="The game on a phone: the chaiwala collects his coins and hires a server."></video></div>
       <div class="how-text">
         <h2 id="how-title">One thumb runs the whole stall.</h2>
@@ -210,7 +214,7 @@
       </div>
     </section>
 
-    <section class="last" aria-labelledby="last-title">
+    <section class="last" data-music="hill" aria-labelledby="last-title">
       <video muted loop playsinline preload="none" poster="media/poster/hill-fire.webp" data-name="hill-fire" aria-label="Customers warm themselves at a bonfire beside the stall in the snow."></video>
       <div class="last-text">
         <h2 id="last-title">The water’s already boiling.</h2>

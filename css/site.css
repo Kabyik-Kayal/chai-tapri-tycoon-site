@@ -39,8 +39,25 @@ a { color: inherit; }
 .bar { position: fixed; z-index: 50; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: calc(0.5rem + env(safe-area-inset-top)) var(--edge) 0.6rem; background: var(--brew); transition: transform 0.35s ease, visibility 0.35s; }
 .bar-title { display: flex; align-items: center; gap: 0.6rem; font: 800 1.35rem/1 var(--display); color: var(--malai); text-decoration: none; }
 .bar-title img { width: 2.5rem; height: 2.5rem; border-radius: 0.65rem; }
-@media (max-width: 22rem) { .bar-title { font-size: 1.1rem; } }
+@media (max-width: 22rem) { .bar-title span { position: absolute; clip-path: inset(50%); } }
 .js .bar.away { transform: translateY(-110%); visibility: hidden; }
+
+.bar-actions { display: flex; gap: 0.6rem; }
+.bar-title { min-width: 0; }
+@media (max-width: 27rem) { .bar-title { max-width: 10rem; line-height: 1; } }
+
+.narrow { display: none; }
+.music { border: 0; cursor: pointer; }
+/* Hidden until the script is there to make it work. */
+.button.music { display: inline-flex; align-items: center; gap: 0.45em; padding-inline: 0.8em; }
+.button.music[hidden] { display: none; }
+.music svg { display: block; width: 1.35em; height: 1.35em; margin: -0.2em 0 -0.12em; fill: currentColor; }
+.music .on, .music .off { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.music .on, .music[aria-pressed='true'] .off { display: none; }
+.music[aria-pressed='true'] .on { display: inline; }
+.bar .music { background: rgb(255 243 220 / 0.16); box-shadow: 0 0.2em 0 rgb(255 243 220 / 0.1); }
+.bar .music:hover { background: rgb(255 243 220 / 0.28); }
+.button.music[aria-pressed='true'] { color: var(--brew); background: var(--malai); }
 
 /* Hero: scrolling dives into the cup of chai, whose colour becomes the page. */
 .hero { height: 100svh; background: var(--pink); }
@@ -68,6 +85,8 @@ a { color: inherit; }
   .actions .quiet { background: rgb(43 15 5 / 0.85); }
 }
 @media (max-aspect-ratio: 1/1) and (min-width: 37.5rem) { .hero-text p { max-width: none; } }
+@media (max-width: 30rem) { .wide { display: none; } .narrow { display: inline; } }
+@media (max-height: 32rem) { .music .wide { display: none; } }
 /* Tall phones have the room: the line goes back under the title. */
 @media (max-aspect-ratio: 1/2) {
   .art { bottom: 0; }
