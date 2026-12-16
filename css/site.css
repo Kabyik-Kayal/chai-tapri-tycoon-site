@@ -52,21 +52,25 @@ a { color: inherit; }
 .hero-text p { margin: 1.4rem 0 1.7rem; max-width: 25em; font-weight: 600; font-size: 1.15em; line-height: 1.35; text-shadow: 0 1px 10px rgb(110 8 50 / 0.75); }
 .actions { display: flex; flex-wrap: wrap; gap: 1.1rem 0.9rem; }
 
+/* Upright screens: title at the top, buttons at the bottom, the figure clear between them.
+   The line sits above the buttons, as there is no room for it over the figure's fists. */
 @media (max-aspect-ratio: 1/1) {
-  .art { top: auto; bottom: 0; aspect-ratio: 5 / 7; width: max(100vw, 48svh); transform: translateX(-50%); -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
-  .hero-text { inset: 0; width: auto; transform: none; padding: calc(1.6rem + env(safe-area-inset-top)) var(--edge) calc(1.6rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .hero-text h1 { width: min(100%, 34rem); }
-  .hero-text p { margin: 0.9rem 0 auto; max-width: 19em; font-size: 1.1rem; }
-  .actions { justify-content: center; }
+  .hero-pin { background: linear-gradient(#e0406f, #eb6676 28%, var(--chai)); }
+  .art { top: auto; bottom: -6svh; aspect-ratio: 5 / 7; width: max(100vw, 52svh); transform: translateX(-50%); -webkit-mask: linear-gradient(transparent, #000 8%); mask: linear-gradient(transparent, #000 8%); }
+  .hero-text { inset: 0; isolation: isolate; width: auto; transform: none; padding: calc(1.25rem + env(safe-area-inset-top)) var(--edge) calc(1.6rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero-text::before { content: ''; position: absolute; z-index: -1; inset: 66% 0 0; background: linear-gradient(transparent, rgb(43 15 5 / 0.75) 50%); }
+  .hero-text h1 { width: min(100%, 25rem, 52svh); }
+  .hero-text p { margin: auto 0 1.1rem; max-width: 19em; font-size: clamp(1.15rem, 0.8rem + 1.6vw, 1.5rem); text-shadow: 0 1px 6px rgb(43 15 5 / 0.8); }
+  .actions { flex-wrap: nowrap; justify-content: center; gap: 0.75rem; }
+  .actions .button { font-size: clamp(1.1rem, 0.75rem + 1.9vw, 1.6rem); padding-inline: 1.1em; }
+  .actions .quiet { background: rgb(43 15 5 / 0.85); }
 }
-
-/* Upright tablets: the figure fills the screen, so the line moves down beside the buttons. */
-@media (max-aspect-ratio: 1/1) and (min-width: 37.5rem) {
-  .art { bottom: -6svh; }
-  .hero-text { isolation: isolate; }
-  .hero-text::before { content: ''; position: absolute; z-index: -1; inset: 68% 0 0; background: linear-gradient(transparent, rgb(43 15 5 / 0.85)); }
-  .hero-text h1 { width: 25rem; }
-  .hero-text p { margin: auto 0 1.4rem; max-width: none; font-size: 1.4rem; text-shadow: none; }
+@media (max-aspect-ratio: 1/1) and (min-width: 37.5rem) { .hero-text p { max-width: none; } }
+/* Tall phones have the room: the line goes back under the title. */
+@media (max-aspect-ratio: 1/2) {
+  .art { bottom: 0; }
+  .hero-text::before { content: none; }
+  .hero-text p { margin: 1rem 0 auto; font-size: 1.3rem; text-shadow: 0 1px 10px rgb(110 8 50 / 0.75); }
 }
 
 .story { padding: clamp(4rem, 12vh, 9rem) var(--edge) clamp(5rem, 14vh, 10rem); background: var(--chai); }
