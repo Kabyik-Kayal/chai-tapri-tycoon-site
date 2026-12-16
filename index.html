@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chai Tapri Tycoon: run a roadside chai stall</title>
+  <meta name="description" content="Brew chai, fry samosas and build your tapri from a railway platform to a snowy hill town. Play free in your browser, on phone or computer.">
+  <link rel="canonical" href="https://tapri.kabyik.dev/">
+  <meta name="theme-color" content="#d92c6b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chai Tapri Tycoon">
+  <meta property="og:description" content="Run a roadside chai stall, from a railway platform to a snowy hill town. Play free in your browser.">
+  <meta property="og:url" content="https://tapri.kabyik.dev/">
+  <meta property="og:image" content="https://tapri.kabyik.dev/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The chaiwala cheering on a hill of gold coins beside his tea stall.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/hero-wide.webp" as="image" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" href="media/hero-tall.webp" as="image" media="(max-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Chai Tapri Tycoon","url":"https://tapri.kabyik.dev/","image":"https://tapri.kabyik.dev/media/share.jpg","description":"Run a roadside chai stall, from a railway platform to a snowy hill town.","genre":"Management","gamePlatform":"Web browser","author":{"@type":"Person","name":"Kabyik Kayal","url":"https://www.kabyik.dev/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the story</a>
+  <header class="bar" id="bar">
+    <a href="#top" class="bar-title">Chai Tapri Tycoon</a>
+    <a class="button small" href="play/">Play now</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero" aria-label="Chai Tapri Tycoon">
+      <div class="hero-pin">
+        <picture class="art" id="art">
+          <source srcset="media/hero-tall.webp" media="(max-aspect-ratio: 1/1)" width="1000" height="1400">
+          <img src="media/hero-wide.webp" alt="The chaiwala cheering on a hill of gold coins, with his tea stall and steaming cups of chai below." width="1920" height="1080" fetchpriority="high">
+        </picture>
+        <div class="pour" id="pour" aria-hidden="true"></div>
+        <div class="hero-text" id="hero-text">
+          <h1><img src="media/title.webp" alt="Chai Tapri Tycoon" width="1278" height="403"></h1>
+          <p>Run a roadside chai stall, from a railway platform to a snowy hill town.</p>
+          <div class="actions">
+            <a class="button" href="play/">Play now</a>
+            <a class="button quiet" href="#trailer">Watch trailer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <h2>It starts with one pot of chai.</h2>
+      <p>Brew it, carry it, sell it. Spend the coins on a bigger pot, a samosa fryer and someone to help. When the stall runs itself, pack up and find a better corner.</p>
+      <div class="trailer" id="trailer">
+        <video playsinline preload="none" poster="media/poster/trailer.webp" src="media/video/trailer.mp4" controls aria-label="Chai Tapri Tycoon trailer, 43 seconds. Music and sound effects, no speech."></video>
+        <button type="button" class="play-trailer" id="play-trailer"><span aria-hidden="true"></span>Play trailer</button>
+      </div>
+    </section>
+
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <h2 class="sr" id="journey-title">The four stalls</h2>
+      <nav class="route" id="route" aria-label="Stalls"><a href="#platform" data-stop="platform"><span>Platform</span></a><a href="#college" data-stop="college"><span>College</span></a><a href="#beach" data-stop="beach"><span>Beach</span></a><a href="#hill" data-stop="hill"><span>Hills</span></a></nav>
+      <article class="stop" id="platform" aria-labelledby="platform-name">
+        <div class="scene">
+          <video muted loop playsinline preload="none" poster="media/poster/platform-cine.webp" data-name="platform-cine" data-tall aria-label="The stall on the railway platform as a train pulls in and passengers crowd the counter."></video>
+          <div class="caption">
+            <h3 id="platform-name">Platform No. 1 Tapri</h3>
+            <p>Every train is a rush. The doors open, the whole platform wants chai, and you have until the next whistle to serve them.</p>
+          </div>
+        </div>
+      </article>
+      <article class="stop" id="college" aria-labelledby="college-name">
+        <div class="scene">
+          <video muted loop playsinline preload="none" poster="media/poster/college-cine.webp" data-name="college-cine" data-tall aria-label="The stall outside a college gate in heavy rain, with students under umbrellas."></video>
+          <div class="caption">
+            <h3 id="college-name">College Gate Tapri</h3>
+            <p>The bell rings and the gates empty onto your counter. Then the monsoon breaks and everyone stays for one more bun maska.</p>
+          </div>
+        </div>
+      </article>
+      <article class="stop" id="beach" aria-labelledby="beach-name">
+        <div class="scene">
+          <video muted loop playsinline preload="none" poster="media/poster/beach-cine.webp" data-name="beach-cine" data-tall aria-label="The stall on a beach at sunset, with the ferry at the jetty and people on the sand."></video>
+          <div class="caption">
+            <h3 id="beach-name">Sunset Tapri</h3>
+            <p>The ferry brings the evening crowd. They sit out on the sand, so carry the coconuts and pani puri to them before the light goes.</p>
+          </div>
+        </div>
+      </article>
+      <article class="stop" id="hill" aria-labelledby="hill-name">
+        <div class="scene">
+          <video muted loop playsinline preload="none" poster="media/poster/hill-cine.webp" data-name="hill-cine" data-tall aria-label="The stall in a hill town in falling snow, with customers in woollen hats at the counter."></video>
+          <div class="caption">
+            <h3 id="hill-name">Snowfall Tapri</h3>
+            <p>A blizzard sends the whole street to your stove. Keep the bonfire burning and the thukpa hot, or they all go home.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="bulldozer" aria-labelledby="bulldozer-title">
+      <video muted loop playsinline preload="none" poster="media/poster/bulldozer.webp" data-name="bulldozer" aria-label="A digger drives up to the stall and knocks it down while the chaiwala watches."></video>
+      <div class="caption">
+        <h2 id="bulldozer-title">Then the bulldozer comes.</h2>
+        <p>Do well enough and a notice goes up on the post. Buy your next spot, and watch the old one come down.</p>
+      </div>
+    </section>
+
+    <section class="menu" aria-labelledby="menu-title">
+      <div class="board">
+        <h2 id="menu-title"><span lang="hi">आज का मेन्यू</span> Today’s menu</h2>
+        <div class="rates">
+          <section>
+            <h3>Platform</h3>
+            <ul>
+              <li>
+                <img src="media/food/chai.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Chai</b><span lang="hi">चाय</span></span>
+                <span class="price"><span class="sr">Sells for </span>2<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+              <li>
+                <img src="media/food/biscuit.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Biscuits</b><span lang="hi">बिस्कुट</span></span>
+                <span class="price"><span class="sr">Sells for </span>1<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+              <li>
+                <img src="media/food/samosa.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Samosa</b><span lang="hi">समोसा</span></span>
+                <span class="price"><span class="sr">Sells for </span>5<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3>College gate</h3>
+            <ul>
+              <li>
+                <img src="media/food/bunMaska.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Bun maska</b><span lang="hi">बन मस्का</span></span>
+                <span class="price"><span class="sr">Sells for </span>3<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+              <li>
+                <img src="media/food/vadaPav.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Vada pav</b><span lang="hi">वड़ा पाव</span></span>
+                <span class="price"><span class="sr">Sells for </span>5<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+              <li>
+                <img src="media/food/noodles.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Noodles</b><span lang="hi">नूडल्स</span></span>
+                <span class="price"><span class="sr">Sells for </span>8<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3>Beach</h3>
+            <ul>
+              <li>
+                <img src="media/food/cornCob.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Roasted corn</b><span lang="hi">भुट्टा</span></span>
+                <span class="price"><span class="sr">Sells for </span>6<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+              <li>
+                <img src="media/food/coconutWater.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Coconut water</b><span lang="hi">नारियल पानी</span></span>
+                <span class="price"><span class="sr">Sells for </span>8<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+              <li>
+                <img src="media/food/paniPuri.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Pani puri</b><span lang="hi">पानी पूरी</span></span>
+                <span class="price"><span class="sr">Sells for </span>12<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3>Hill town</h3>
+            <ul>
+              <li>
+                <img src="media/food/momos.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Momos</b><span lang="hi">मोमो</span></span>
+                <span class="price"><span class="sr">Sells for </span>7<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+              <li>
+                <img src="media/food/kahwa.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Kahwa</b><span lang="hi">कहवा</span></span>
+                <span class="price"><span class="sr">Sells for </span>10<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+              <li>
+                <img src="media/food/thukpa.webp" alt="" width="96" height="96" loading="lazy">
+                <span class="dish"><b>Thukpa</b><span lang="hi">थुकपा</span></span>
+                <span class="price"><span class="sr">Sells for </span>15<i class="coin" aria-hidden="true"></i><span class="sr"> coins</span></span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <div class="phone"><video muted loop playsinline preload="none" poster="media/poster/play-phone.webp" data-name="play-phone" width="600" height="1298" aria-label="The game on a phone: the chaiwala collects his coins and hires a server."></video></div>
+      <div class="how-text">
+        <h2 id="how-title">One thumb runs the whole stall.</h2>
+        <dl>
+          <div><dt>Walk to work</dt><dd>Drag anywhere to move. Stop by the pot to fill your tray, then stop at the counter to serve.</dd></div>
+          <div><dt>Stand on a tile to buy it</dt><dd>New stoves, new snacks, a bigger tray, faster feet.</dd></div>
+          <div><dt>Hire help</dt><dd>A runner keeps the stove stocked, a server fills the counter and a cashier takes the money.</dd></div>
+        </dl>
+        <p class="devices">Plays in the browser on phones, tablets and computers. On a keyboard, use <span class="keys">W A S D</span> or the arrow keys.</p>
+      </div>
+    </section>
+
+    <section class="last" aria-labelledby="last-title">
+      <video muted loop playsinline preload="none" poster="media/poster/hill-fire.webp" data-name="hill-fire" aria-label="Customers warm themselves at a bonfire beside the stall in the snow."></video>
+      <div class="last-text">
+        <h2 id="last-title">The water’s already boiling.</h2>
+        <a class="button" href="play/">Play now</a>
+        <p>Free on Playgama. Nothing to install.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by <a href="https://www.kabyik.dev/">Kabyik Kayal</a></p>
+    <p>© 2026 Kabyik Kayal</p>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
