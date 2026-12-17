@@ -1,6 +1,6 @@
 # Chai Tapri Tycoon website
 
-The public site for [Chai Tapri Tycoon](https://playgama.ai/play/yzhjjp6g7ec4xo), meant for `tapri.kabyik.dev`.
+The public site for [Chai Tapri Tycoon](https://playgama.com/game/yzhjjp6g7ec4xo), at [tapri.kabyik.dev](https://tapri.kabyik.dev).
 
 Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this folder as it is.
 
